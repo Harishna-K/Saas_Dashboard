@@ -1,15 +1,24 @@
 const mongoose = require("mongoose");
 
 const EmployeeSchema = new mongoose.Schema({
-  name: String,
-  email: String,
-  password: String,
+  name: {
+    type: String,
+    required: true
+  },
+  email: {
+    type: String,
+    required: true,
+    unique: true
+  },
+  password: {
+    type: String,
+    required: true
+  },
   purchasedCourses: [
     {
       courseId: Number,
       title: String,
-      price: Number,
-      purchasedAt: { type: Date, default: Date.now }
+      price: mongoose.Schema.Types.Mixed
     }
   ]
 });

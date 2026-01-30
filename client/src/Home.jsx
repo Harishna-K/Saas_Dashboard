@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 function Home() {
   const [purchasedCourses, setPurchasedCourses] = useState([]);
   const email = localStorage.getItem("email");
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const courses = [
     {
       id: 1,
@@ -66,7 +66,7 @@ function Home() {
   const buyCourse = async (course) => {
     if (!email) {
       alert("Please login first");
-      navigate("/login")
+      navigate("/login");
       return;
     }
 
@@ -78,10 +78,14 @@ function Home() {
         course: {
           courseId: course.id,
           title: course.title,
-          price: course.newPrice
-        }
-      })
+          price: course.newPrice,
+        },
+      }),
     });
+
+    if (!res.ok) {
+      throw new Error("Purchase failed");
+    }
 
     const data = await res.json();
     alert(data.message);
@@ -95,9 +99,9 @@ function Home() {
     if (!email) return;
 
     fetch(`${import.meta.env.VITE_API_URL}/my-courses/${email}`)
-      .then(res => res.json())
-      .then(data => {
-        const ids = data.map(c => c.courseId);
+      .then((res) => res.json())
+      .then((data) => {
+        const ids = data.map((c) => c.courseId);
         setPurchasedCourses(ids);
       });
   }, []);
@@ -113,7 +117,7 @@ function Home() {
 
       <div className="container">
         <div className="row g-4">
-          {courses.map(course => (
+          {courses.map((course) => (
             <div key={course.id} className="col-md-4">
               <div className="card p-3 text-center">
                 <iframe width="100%" height="200" src={course.video} />

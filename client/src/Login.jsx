@@ -11,18 +11,18 @@ function Login() {
     e.preventDefault();
 
     axios
-      .post(`${import.meta.env.VITE_API_URL}/`, { email, password })
-      .then((result) => {
-        if (result.data.message === "Success") {
-          localStorage.setItem("email", result.data.email);
-          alert("Login Successfully!");
-          navigate("/home");
-        }
-      })
-      .catch(() => {
-        alert("User does not exist. Please register.");
-        navigate("/register");
-      });
+  .post(`${import.meta.env.VITE_API_URL}/login`, { email, password })
+  .then((result) => {
+    if (result.data.message === "Success") {
+      localStorage.setItem("email", result.data.email);
+      alert("Login Successfully!");
+      navigate("/home");
+    }
+  })
+  .catch((err) => {
+    alert(err.response?.data?.message || "Login failed");
+  });
+
   };
 
   useEffect(() => {
