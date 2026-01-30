@@ -70,7 +70,7 @@ function Home() {
       return;
     }
 
-    const res = await fetch("http://localhost:3001/buy-course", {
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/buy-course`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -94,7 +94,7 @@ function Home() {
   useEffect(() => {
     if (!email) return;
 
-    fetch(`http://localhost:3001/my-courses/${email}`)
+    fetch(`${import.meta.env.VITE_API_URL}/my-courses/${email}`)
       .then(res => res.json())
       .then(data => {
         const ids = data.map(c => c.courseId);

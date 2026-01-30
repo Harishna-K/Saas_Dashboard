@@ -11,7 +11,7 @@ function Login() {
     e.preventDefault();
 
     axios
-      .post("http://localhost:3001/login", { email, password })
+      .post(`${import.meta.env.VITE_API_URL}/login`, { email, password })
       .then((result) => {
         if (result.data.message === "Success") {
           localStorage.setItem("email", result.data.email);
