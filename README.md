@@ -46,7 +46,7 @@ http://localhost:3001
 ```bash
 cd client
 npm install
-npm start
+npm run dev
 ```
 
 React app will run at:
