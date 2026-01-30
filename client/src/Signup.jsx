@@ -42,7 +42,7 @@ function Signup() {
                 </div>
                 <button type='submit' className='btn btn-success w-100 rounded-0'>Register</button>
                 <p>Already Have an Account</p>
-                <Link to="/login" type='submit' className='btn btn-default border w-100 bg-light rounded-0 text-decoration-none'>Login</Link>
+                <Link to="/" type='submit' className='btn btn-default border w-100 bg-light rounded-0 text-decoration-none'>Login</Link>
             </form>
         </div>
     </div>
